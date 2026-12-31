@@ -1,0 +1,53 @@
+project:
+  name: Wine Quality Prediction
+  version: "1.0.0"
+  random_state: 42
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  target: quality
+  wine_types:
+    - red
+    - white
+
+split:
+  test_size: 0.2
+  random_state: 42
+  group_duplicates: true
+
+training:
+  device: cpu
+  n_jobs: 4
+  cross_validation_folds: 3
+
+models:
+  random_forest:
+    n_estimators: 150
+    max_depth: 15
+    min_samples_leaf: 2
+
+  xgboost:
+    n_estimators: 200
+    max_depth: 5
+    learning_rate: 0.05
+
+  lightgbm:
+    n_estimators: 200
+    learning_rate: 0.05
+    max_depth: 6
+
+  catboost:
+    iterations: 300
+    depth: 6
+    learning_rate: 0.05
+
+stacking:
+  enabled: true
+  meta_learner: logistic_regression
+  n_splits: 3
+
+paths:
+  models: models
+  reports: reports
+  figures: reports/figures
